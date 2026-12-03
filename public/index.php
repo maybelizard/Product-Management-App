@@ -2,10 +2,11 @@
 
 require __DIR__ . '/../src/Router.php';
 
-$router = new Router([
-    ['path' => '/', 'method' => 'GET', 'controller' => 'dashboard/products.php'],
-    ['path' => '/login', 'method' => 'GET', 'controller' => 'auth/showLogin.php'],
-    ['path' => '/login', 'method' => 'POST', 'controller' => 'auth/login.php'],
+$router = new Router();
+
+$router->addFolder('auth', [
+    '/login',
+    '/signup',
 ]);
 
 $path = parse_url($_SERVER['REQUEST_URI'])['path'];

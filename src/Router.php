@@ -7,31 +7,39 @@ class Router {
 
     public function __construct(array $routes = []) {
         foreach ($routes as $route) {
-            if (isset($route['path'], $route['method'], $route['controller'])) {
-                $this->add($route['path'], $route['method'], $route['controller']);
-            }
+            $this->add($route);
         }
     }
 
-    public function add(string $path, string $method, string $controller): void {
-        $this->routes[strtoupper($method)][$path] = $controller;
+    public function add(array $route): void {
+        if (isset($route['path'], $route['method'], $route['file'])) {
+            $this->routes[strtoupper($route['method'])][$route['path']] = $route['file'];
+        }
+    }
+
+    public function addFolder(string $folder, array $routes): void {
+        foreach ($routes as $route) {
+            $file = $folder . $route . '.php';
+            $this->add(['path' => $route, 'method' => 'GET', 'file' => VIEW_DIR . $file]);
+            $this->add(['path' => $route, 'method' => 'POST', 'file' => CONTROLLER_DIR . $file]);
+        }
     }
 
     public function route(string $path, string $method) {
         $file = $this->routes[strtoupper($method)][$path] ?? null;
+
+        //echo "Routing to: $path with method: $method and file: $file\n";
 
         if ($file === null) {
             http_response_code(404);
             return;
         }
 
-        $filePath = CONTROLLER_DIR . $file;
-
-        if (!is_file($filePath)) {
+        if (!is_file($file)) {
             http_response_code(500);
             return;
         }
 
-        require $filePath;
+        require $file;
     }
 }

@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log in</title>
+    <title>Log In</title>
 </head>
 <body>
-    <h1>Log in</h1>
+    <h1>Log In</h1>
 
     <form action="/login" method="post">
         <label for="username">Username</label>
@@ -16,6 +16,7 @@
         <input type="password" id="password" name="password" required>
 
         <button type="submit">Log in</button>
+        <a href="/signup">Don't have an account? Sign up</a>
     </form>
 </body>
 </html>
