@@ -21,8 +21,7 @@ if ($errors) {
 }
 
 $user = User::getUserByUsername($username);
-session_regenerate_id(true);
-$_SESSION['user'] = ['id' => $user['id'], 'username' => $user['username']];
+Auth::login($user);
 
 header('Location: /');
 exit;

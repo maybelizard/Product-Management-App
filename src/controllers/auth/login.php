@@ -1,6 +1,7 @@
 <?php
 
 require __DIR__ . '/../../models/User.php';
+require __DIR__ . '/../../Auth.php';
 
 $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
@@ -14,8 +15,7 @@ if ($user === null) {
     exit;
 }
 
-session_regenerate_id(true);
-$_SESSION['user'] = ['id' => $user['id'], 'username' => $user['username']];
+Auth::login($user);
 
 header('Location: /');
 exit;
