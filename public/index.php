@@ -1,6 +1,9 @@
 <?php
 
+session_start();
+
 require __DIR__ . '/../src/Router.php';
+require __DIR__ . '/../src/constants.php';
 
 $router = new Router();
 

@@ -1,7 +1,7 @@
 <?php
 
 class Database {
-    public $connection;
+    private $connection;
     private static ?Database $instance = null;
 
     private function __construct() {

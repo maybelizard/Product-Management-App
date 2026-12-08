@@ -1,3 +1,9 @@
+<?php
+$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['errors'], $_SESSION['old']);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,16 +16,23 @@
 
     <form action="/signup" method="post">
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" required>
+        <input type="text" id="username" name="username" maxlength="255" required value="<?= htmlspecialchars($old['username'] ?? '') ?>">
 
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+        <input type="email" id="email" name="email" maxlength="255" required value="<?= htmlspecialchars($old['email'] ?? '') ?>">
 
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
+        <input type="password" id="password" name="password" maxlength="255" required>
 
         <button type="submit">Sign Up</button>
         <a href="/login">Already have an account? Log in</a>
     </form>
+
+    <div>
+        <?php foreach ($errors as $error): ?>
+            <p><?= htmlspecialchars($error); ?></p>
+        <?php endforeach; ?>
+    </div>
+
 </body>
 </html>

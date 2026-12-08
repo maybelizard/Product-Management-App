@@ -1,7 +1,5 @@
 <?php
 
-require 'constants.php';
-
 class Router {
     private array $routes = [];
 
