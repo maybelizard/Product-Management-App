@@ -3,6 +3,9 @@
 class Router {
     private array $routes = [];
 
+    const CONTROLLER_DIR = __DIR__ . '/controllers/';
+    const VIEW_DIR = __DIR__ . '/../public/';
+
     public function __construct(array $routes = []) {
         foreach ($routes as $route) {
             $this->add($route);
@@ -17,9 +20,16 @@ class Router {
 
     public function addFolder(string $folder, array $routes): void {
         foreach ($routes as $route) {
-            $file = $folder . $route . '.php';
-            $this->add(['path' => $route, 'method' => 'GET', 'file' => VIEW_DIR . $file]);
-            $this->add(['path' => $route, 'method' => 'POST', 'file' => CONTROLLER_DIR . $file]);
+            if ($route === '') {
+                $postFile = $folder . '/index.php';
+                $getFile = $folder . '/show-index.php';
+            }
+            else {
+                $postFile = $folder . '/' . $route . '.php';
+                $getFile = $folder . '/show-' . $route . '.php';
+            }
+            $this->add(['path' => '/' . $route, 'method' => 'GET', 'file' => self::CONTROLLER_DIR . $getFile]);
+            $this->add(['path' => '/' . $route, 'method' => 'POST', 'file' => self::CONTROLLER_DIR . $postFile]);
         }
     }
 

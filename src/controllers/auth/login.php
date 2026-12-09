@@ -1,8 +1,5 @@
 <?php
 
-require __DIR__ . '/../../models/User.php';
-require __DIR__ . '/../../Auth.php';
-
 $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
 

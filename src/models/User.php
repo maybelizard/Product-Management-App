@@ -1,6 +1,6 @@
 <?php
 
-require __DIR__ . '/../Database.php';
+// TODO: Make User class describe an object and create Users class
 
 class User {
     public static function addUser(string $username, string $email, string $password): array {

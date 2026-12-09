@@ -1,8 +1,5 @@
 <?php
 
-require __DIR__ . '/../../models/User.php';
-require __DIR__ . '/../../Validator.php';
-
 $username = trim($_POST['username'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
