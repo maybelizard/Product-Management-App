@@ -1,10 +1,14 @@
 <?php
 
 class Products {
-    public static function get(int $page, int $perPage): array {
+    public static function get(int $page, int $perPage, string $filter = ''): array {
         $db = Database::getInstance();
         $rows = $db->query(
-            'SELECT * FROM products ORDER BY id DESC LIMIT :limit OFFSET :offset', [
+            'SELECT * FROM products
+            WHERE name LIKE :filter
+            ORDER BY id DESC
+            LIMIT :limit OFFSET :offset', [
+                ':filter' => self::makeFilter($filter),
                 ':limit' => $perPage,
                 ':offset' => ($page - 1) * $perPage
             ]
@@ -17,11 +21,15 @@ class Products {
         return $result;
     }
 
-    public static function getByUserId(int $userId, int $page, int $perPage): array {
+    public static function getByUserId(int $userId, int $page, int $perPage, string $filter = ''): array {
         $db = Database::getInstance();
         $rows = $db->query(
-            'SELECT * FROM products ORDER BY id DESC WHERE user_id = :user_id LIMIT :limit OFFSET :offset', [
+            'SELECT * FROM products
+            WHERE user_id = :user_id AND name LIKE :filter
+            ORDER BY id DESC
+            LIMIT :limit OFFSET :offset', [
                 ':user_id' => $userId,
+                ':filter' => self::makeFilter($filter),
                 ':limit' => $perPage,
                 ':offset' => ($page - 1) * $perPage
             ]
@@ -45,18 +53,31 @@ class Products {
         return $row ? new Product($row) : null;
     }
 
-    public static function count(): int {
+    public static function count(string $filter = ''): int {
         $db = Database::getInstance();
-        $total = $db->query('SELECT COUNT(*) AS total FROM products')->fetch();
+        $total = $db->query(
+            'SELECT COUNT(*) AS total FROM products
+            WHERE name LIKE :filter', [
+                ':filter' => self::makeFilter($filter)
+            ]
+        )->fetch();
         return (int) $total['total'];
     }
 
-    public static function countByUserId(int $userId): int {
+    public static function countByUserId(int $userId, string $filter = ''): int {
         $db = Database::getInstance();
         $total = $db->query(
-            'SELECT COUNT(*) AS total FROM products WHERE user_id = :user_id',
-            [':user_id' => $userId]
+            'SELECT COUNT(*) AS total FROM products
+            WHERE user_id = :user_id AND name LIKE :filter', [
+                ':user_id' => $userId,
+                ':filter' => self::makeFilter($filter)
+            ]
         )->fetch();
         return (int) $total['total'];
+    }
+
+    private static function makeFilter(string $filter): string {
+        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $filter);
+        return '%' . $escaped . '%';
     }
 }

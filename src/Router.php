@@ -18,21 +18,6 @@ class Router {
         }
     }
 
-    public function addFolder(string $folder, array $routes): void {
-        foreach ($routes as $route) {
-            if ($route === '') {
-                $postFile = $folder . '/index.php';
-                $getFile = $folder . '/show-index.php';
-            }
-            else {
-                $postFile = $folder . '/' . $route . '.php';
-                $getFile = $folder . '/show-' . $route . '.php';
-            }
-            $this->add(['path' => '/' . $route, 'method' => 'GET', 'file' => self::CONTROLLER_DIR . $getFile]);
-            $this->add(['path' => '/' . $route, 'method' => 'POST', 'file' => self::CONTROLLER_DIR . $postFile]);
-        }
-    }
-
     public function route(string $path, string $method) {
         $file = $this->routes[strtoupper($method)][$path] ?? null;
 

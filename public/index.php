@@ -13,14 +13,13 @@ spl_autoload_register(function ($class): void {
     }
 });
 
-$router = new Router();
-
-$router->addFolder('auth', [
-    'login',
-    'signup',
-]);
-$router->addFolder('main', [
-    '',
+$router = new Router([
+    ['path' => '/login', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'auth/show-login.php'],
+    ['path' => '/signup', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'auth/show-signup.php'],
+    ['path' => '/login', 'method' => 'POST', 'file' => Router::CONTROLLER_DIR . 'auth/login.php'],
+    ['path' => '/signup', 'method' => 'POST', 'file' => Router::CONTROLLER_DIR . 'auth/signup.php'],
+    ['path' => '/products', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-products.php'],
+    ['path' => '/me/products', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-products.php'],
 ]);
 
 $path = parse_url($_SERVER['REQUEST_URI'])['path'];
