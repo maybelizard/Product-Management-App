@@ -30,6 +30,7 @@ class Router {
 
         if ($file === null) {
             http_response_code(404);
+            require self::VIEW_DIR . 'error/404.php';
             exit;
         }
 
@@ -40,7 +41,7 @@ class Router {
 
         if (isset($route['auth']) && $route['auth'] === true && !Auth::isLoggedIn()) {
             http_response_code(401);
-            require self::VIEW_DIR . 'main/need-login.php';
+            require self::VIEW_DIR . 'error/need-login.php';
             exit;
         }
 

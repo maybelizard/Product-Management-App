@@ -19,11 +19,7 @@
         <a href="/signup">Don't have an account? Sign up</a>
     </form>
 
-    <div>
-        <?php foreach ($errors as $error): ?>
-            <p><?= htmlspecialchars($error); ?></p>
-        <?php endforeach; ?>
-    </div>
+    <?php require __DIR__ . '/../partials/errors.php'; ?>
 
 </body>
 </html>

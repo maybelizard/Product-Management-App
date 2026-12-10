@@ -13,4 +13,11 @@ class Auth {
     public static function getUser(): ?array {
         return $_SESSION['user'] ?? null;
     }
+
+    public static function logout(): void {
+        $_SESSION = [];
+        session_destroy();
+        $params = session_get_cookie_params();
+        setcookie('PHPSESSID', '', time() - 3600, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+    }
 }

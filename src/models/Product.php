@@ -30,7 +30,20 @@ class Product {
     public function getAvailabilityDate(): ?string { return $this->availabilityDate; }
     public function isInStock(): bool { return $this->inStock; }
 
-    public function isOwnedBy(int $userId): bool {
+    public function isOwnedBy(?int $userId): bool {
         return $this->userId === $userId;
+    }
+
+    public function toArray(): array {
+        return [
+            'id' => $this->id,
+            'userId' => $this->userId,
+            'name' => $this->name,
+            'description' => $this->description,
+            'price' => $this->price,
+            'image' => $this->image,
+            'availabilityDate' => $this->availabilityDate,
+            'inStock' => $this->inStock
+        ];
     }
 }

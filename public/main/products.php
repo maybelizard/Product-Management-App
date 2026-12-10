@@ -6,7 +6,8 @@
     <title><?= $mine ? 'My Products' : 'Products' ?></title>
 </head>
 <body>
-    <?php $username = isset($_SESSION['user']) ? htmlspecialchars($_SESSION['user']['username']) : null; ?>
+    <?php $username = Auth::isLoggedIn() ? htmlspecialchars(Auth::getUser()['username']) : null; ?>
+    <?php $currentUserId = Auth::isLoggedIn() ? htmlspecialchars(Auth::getUser()['id']) : null; ?>
     <?php require __DIR__ . '/../partials/nav.php'; ?>
     <?php require __DIR__ . '/../partials/productList.php'; ?>
 </body>

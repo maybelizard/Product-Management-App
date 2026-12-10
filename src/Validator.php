@@ -1,8 +1,14 @@
 <?php
 
 class Validator {
-    public static function validateUsername(string $username): bool {
-        return strlen($username) > 0 && strlen($username) <= 255;
+    const MAX_IMAGE_SIZE = 2 * 1024 * 1024;   // 2 MB
+
+    public static function validateInt(int $i): bool {
+        return filter_var($i, FILTER_VALIDATE_INT) !== false;
+    }
+
+    public static function validateString(string $s): bool {
+        return strlen($s) > 0 && strlen($s) <= 255;
     }
 
     public static function validateEmail(string $email): bool {
@@ -13,9 +19,22 @@ class Validator {
         return strlen($password) >= 8 && strlen($password) <= 255;
     }
 
+    public static function validateDescription(string $description): bool {
+        return strlen($description) <= 3000;
+    }
+
+    public static function validateDate(string $date): bool {
+        $parsed = DateTime::createFromFormat('Y-m-d', $date);
+        return $parsed !== false && $parsed->format('Y-m-d') === $date;
+    }
+
+    public static function validatePrice(string $price): bool {
+        return preg_match('/^\d{1,10}(\.\d{1,2})?$/', $price) === 1;
+    }
+
     public static function validateSignup(string $username, string $email, string $password): array {
         $errors = [];
-        if (!self::validateUsername($username)) {
+        if (!self::validateString($username)) {
             $errors[] = 'Username must be between 1 and 255 characters.';
         }
         if (!self::validateEmail($email)) {
@@ -24,6 +43,26 @@ class Validator {
         if (!self::validatePassword($password)) {
             $errors[] = 'Password must be between 8 and 255 characters.';
         }
+        return $errors;
+    }
+
+    public static function validateProduct(array $data): array {
+        $errors = [];
+        if (!self::validateString($data['name'])) {
+            $errors[] = 'Name must be between 1 and 255 characters.';
+        }
+        if (!self::validateDescription($data['description'])) {
+            $errors[] = 'Description can have at most 3000 characters.';
+        }
+        if (!self::validatePrice($data['price'])) {
+            $errors[] = 'Price must be a number between 0 and 9999999999.99 with at most 2 decimals.';
+        }
+        if ($data['availabilityDate'] !== '' && !self::validateDate($data['availabilityDate'])) {
+            $errors[] = 'Availability date is not a valid date.';
+        }
+
+        // TODO: image validation
+
         return $errors;
     }
 }

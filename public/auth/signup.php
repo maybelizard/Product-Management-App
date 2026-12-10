@@ -22,11 +22,7 @@
         <a href="/login">Already have an account? Log in</a>
     </form>
 
-    <div>
-        <?php foreach ($errors as $error): ?>
-            <p><?= htmlspecialchars($error); ?></p>
-        <?php endforeach; ?>
-    </div>
+    <?php require __DIR__ . '/../partials/errors.php'; ?>
 
 </body>
 </html>
