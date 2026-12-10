@@ -18,8 +18,11 @@ $router = new Router([
     ['path' => '/signup', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'auth/show-signup.php'],
     ['path' => '/login', 'method' => 'POST', 'file' => Router::CONTROLLER_DIR . 'auth/login.php'],
     ['path' => '/signup', 'method' => 'POST', 'file' => Router::CONTROLLER_DIR . 'auth/signup.php'],
+    ['path' => '/', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/index.php'],
     ['path' => '/products', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-products.php'],
-    ['path' => '/me/products', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-products.php'],
+    ['path' => '/me/products', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-products.php', 'auth' => true],
+    ['path' => '/me/products/create', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-create.php', 'auth' => true],
+    ['path' => '/me/products/create', 'method' => 'POST', 'file' => Router::CONTROLLER_DIR . 'main/create.php', 'auth' => true],
 ]);
 
 $path = parse_url($_SERVER['REQUEST_URI'])['path'];

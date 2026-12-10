@@ -37,7 +37,7 @@
         <p>No products found.</p>
     <?php endif; ?>
 
-    <nav>
+    <div>
         <?php if ($page > 1): ?>
             <a href="/products?page=<?= $page - 1 ?>">Previous</a>
         <?php endif; ?>
@@ -47,5 +47,5 @@
         <?php if ($page < $pageNum): ?>
             <a href="/products?page=<?= $page + 1 ?>">Next</a>
         <?php endif; ?>
-    </nav>
+    </div>
 <?php endif; ?>

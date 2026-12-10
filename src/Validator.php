@@ -6,11 +6,11 @@ class Validator {
     }
 
     public static function validateEmail(string $email): bool {
-        return filter_var($email, FILTER_VALIDATE_EMAIL) and strlen($email) <= 255;
+        return filter_var($email, FILTER_VALIDATE_EMAIL) && strlen($email) <= 255;
     }
 
     public static function validatePassword(string $password): bool {
-        return strlen($password) >= 8 and strlen($password) <= 255;
+        return strlen($password) >= 8 && strlen($password) <= 255;
     }
 
     public static function validateSignup(string $username, string $email, string $password): array {

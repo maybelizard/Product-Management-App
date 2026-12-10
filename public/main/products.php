@@ -6,8 +6,8 @@
     <title><?= $mine ? 'My Products' : 'Products' ?></title>
 </head>
 <body>
-    <h1><?= $mine ? 'My Products' : 'Products' ?></h1>
-
+    <?php $username = isset($_SESSION['user']) ? htmlspecialchars($_SESSION['user']['username']) : null; ?>
+    <?php require __DIR__ . '/../partials/nav.php'; ?>
     <?php require __DIR__ . '/../partials/productList.php'; ?>
 </body>
 </html>

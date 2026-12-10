@@ -14,25 +14,37 @@ class Router {
 
     public function add(array $route): void {
         if (isset($route['path'], $route['method'], $route['file'])) {
-            $this->routes[strtoupper($route['method'])][$route['path']] = $route['file'];
+            if (isset($route['auth'])) {
+                $this->routes[strtoupper($route['method'])][$route['path']] = ['file' => $route['file'], 'auth' => $route['auth']];
+            } else {
+                $this->routes[strtoupper($route['method'])][$route['path']] = ['file' => $route['file']];
+            }
         }
     }
 
     public function route(string $path, string $method) {
-        $file = $this->routes[strtoupper($method)][$path] ?? null;
+        $route = $this->routes[strtoupper($method)][$path] ?? null;
+        $file = $route['file'] ?? null;
 
         //echo "Routing to: $path with method: $method and file: $file\n";
 
         if ($file === null) {
             http_response_code(404);
-            return;
+            exit;
         }
 
         if (!is_file($file)) {
             http_response_code(500);
-            return;
+            exit;
+        }
+
+        if (isset($route['auth']) && $route['auth'] === true && !Auth::isLoggedIn()) {
+            http_response_code(401);
+            require self::VIEW_DIR . 'main/need-login.php';
+            exit;
         }
 
         require $file;
+        exit;
     }
 }
