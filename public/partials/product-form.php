@@ -25,3 +25,7 @@
 
     <button type="submit">Submit</button>
 </form>
+
+<?php if ($isEditing) {
+    require __DIR__ . '/delete-button.php';
+} ?>

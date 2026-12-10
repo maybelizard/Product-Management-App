@@ -47,13 +47,13 @@
 
     <div>
         <?php if ($page > 1): ?>
-            <a href="/products?<?= http_build_query(['page' => $page - 1, 'filter' => $filter]) ?>">Previous</a>
+            <a href="<?= $mine? "/me" : ""?>/products?<?= http_build_query(['page' => $page - 1, 'filter' => $filter]) ?>">Previous</a>
         <?php endif; ?>
 
         <span>Page <?= $page ?> of <?= $pageNum ?></span>
 
         <?php if ($page < $pageNum): ?>
-            <a href="/products?<?= http_build_query(['page' => $page + 1, 'filter' => $filter]) ?>">Next</a>
+            <a href="<?= $mine? "/me" : ""?>/products?<?= http_build_query(['page' => $page + 1, 'filter' => $filter]) ?>">Next</a>
         <?php endif; ?>
     </div>
 <?php endif; ?>

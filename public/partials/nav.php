@@ -2,7 +2,10 @@
 
 <?php if($username): ?>
     <span>Not you?</span>
-    <a href="/logout">Logout</a>
+    <form action="/logout" method="post">
+        <input type="hidden" name="_method" value="DELETE">
+        <button type="submit">Log out</button>
+    </form>
     <a href="<?= $mine ? '/products' : '/me/products' ?>"><?= $mine ? 'Go back to Products' : 'Go to My Products' ?></a>
     <a href="/me/products/create">Add new product</a>
 <?php else: ?>

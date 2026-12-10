@@ -25,6 +25,7 @@ $router = new Router([
     ['path' => '/me/products', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-products.php', 'auth' => true],
     ['path' => '/me/product', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-edit.php', 'auth' => true],
     ['path' => '/me/product', 'method' => 'PUT', 'file' => Router::CONTROLLER_DIR . 'main/edit.php', 'auth' => true],
+    ['path' => '/me/product', 'method' => 'DELETE', 'file' => Router::CONTROLLER_DIR . 'main/delete.php', 'auth' => true],
     ['path' => '/me/products/create', 'method' => 'GET', 'file' => Router::CONTROLLER_DIR . 'main/show-create.php', 'auth' => true],
     ['path' => '/me/products/create', 'method' => 'POST', 'file' => Router::CONTROLLER_DIR . 'main/create.php', 'auth' => true],
 ]);
