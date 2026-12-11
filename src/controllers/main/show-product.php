@@ -1,6 +1,6 @@
 <?php
 
-$id = (int) $_GET['id'] ?? null;
+$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
 if ($id === null) {
     http_response_code(404);

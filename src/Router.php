@@ -36,6 +36,7 @@ class Router {
 
         if (!is_file($file)) {
             http_response_code(500);
+            require self::VIEW_DIR . 'error/500.php';
             exit;
         }
 

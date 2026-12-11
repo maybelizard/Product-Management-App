@@ -1,5 +1,16 @@
 <?php
 
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+
+set_exception_handler(function (Throwable $e) {
+    error_log($e);
+    http_response_code(500);
+    require __DIR__ . '/error/500.php';
+});
+
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
 spl_autoload_register(function ($class): void {

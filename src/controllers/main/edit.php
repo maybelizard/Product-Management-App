@@ -1,6 +1,6 @@
 <?php
 
-$id = (int) $_GET['id'] ?? null;
+$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
 if (Validator::postTooLarge()) {
     $_SESSION['errors'] = ['The upload is too large (maximum 2 MB).'];

@@ -1,7 +1,5 @@
 <?php
 
-// TODO: Make User class describe an object and create Users class
-
 class Users {
     public static function addUser(string $username, string $email, string $password): array {
         $db = Database::getInstance();
@@ -31,7 +29,7 @@ class Users {
         )->fetch(PDO::FETCH_ASSOC);
 
         if ($user && password_verify($password, $user['password'])) {
-            unset($user['password']); // Remove password from user data
+            unset($user['password']);
             return $user;
         }
         return null;

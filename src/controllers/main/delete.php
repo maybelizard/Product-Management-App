@@ -1,6 +1,6 @@
 <?php
 
-$id = (int) $_GET['id'] ?? null;
+$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 $userId = (int) $_SESSION['user']['id'];
 
 if ($id === null || !Products::deleteProduct($id, $userId)) {
