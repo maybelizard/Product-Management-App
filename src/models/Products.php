@@ -93,23 +93,45 @@ class Products {
         return '%' . $escaped . '%';
     }
 
-    public static function addProduct(array $product, int $userId): void {
+    public static function addProduct(array $product, int $userId, ?array $image = null): void {
         $db = Database::getInstance();
         $db->query(
-            'INSERT INTO products (user_id, name, description, price, image, availability_date, in_stock)
-            VALUES (:user_id, :name, :description, :price, :image, :availability_date, :in_stock)', [
+            'INSERT INTO products (user_id, name, description, price, availability_date, in_stock)
+            VALUES (:user_id, :name, :description, :price, :availability_date, :in_stock)', [
                 ':user_id' => $userId,
                 ':name' => $product['name'],
                 ':description' => $product['description'] !== '' ? $product['description'] : null,
                 ':price' => $product['price'],
-                ':image' => $product['image'] !== '' ? $product['image'] : null,
                 ':availability_date' => $product['availabilityDate'] !== '' ? $product['availabilityDate'] : null,
                 ':in_stock' => $product['inStock'],
             ]
         );
+
+        $productId = (int) $db->lastInsertId();
+
+        if ($image !== null && $image['error'] === UPLOAD_ERR_OK) {
+            $filename = ImageHandler::add($productId, $image);
+
+            $db->query(
+                'UPDATE products SET image = :image WHERE id = :id',
+                [':image' => $filename, ':id' => $productId]
+            );
+        }
     }
 
-    public static function updateProduct(int $id, array $product, int $userId): void {
+    public static function updateProduct(int $id, array $product, int $userId, ?array $image = null): bool {
+        $p = self::getProduct($id);
+
+        if ($p === null || !$p->isOwnedBy($userId)) {
+            return false;
+        }
+
+        $filename = $p->getImage();
+
+        if ($image !== null && $image['error'] === UPLOAD_ERR_OK) {
+            $filename = ImageHandler::update($id, $image, $filename);
+        }
+
         $db = Database::getInstance();
         $db->query(
             'UPDATE products
@@ -125,11 +147,13 @@ class Products {
                 ':name' => $product['name'],
                 ':description' => $product['description'] !== '' ? $product['description'] : null,
                 ':price' => $product['price'],
-                ':image' => $product['image'] !== '' ? $product['image'] : null,
+                ':image' => $filename,
                 ':availability_date' => $product['availabilityDate'] !== '' ? $product['availabilityDate'] : null,
                 ':in_stock' => $product['inStock'],
             ]
         );
+
+        return true;
     }
 
     public static function deleteProduct(int $id, int $userId): bool {
@@ -140,6 +164,13 @@ class Products {
                 ':user_id' => $userId
             ]
         );
-        return $result->rowCount() > 0;
+
+        if ($result->rowCount() === 0) {
+            return false;
+        }
+
+        ImageHandler::delete($id);
+
+        return true;
     }
 }

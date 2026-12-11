@@ -7,7 +7,7 @@ $password = $_POST['password'] ?? '';
 $errors = Validator::validateSignup($username, $email, $password);
 
 if (empty($errors)) {
-    $errors = User::addUser($username, $email, $password);
+    $errors = Users::addUser($username, $email, $password);
 }
 
 if ($errors) {
@@ -17,7 +17,7 @@ if ($errors) {
     exit;
 }
 
-$user = User::getUserByUsername($username);
+$user = Users::getUserByUsername($username);
 Auth::login($user);
 
 header('Location: /');

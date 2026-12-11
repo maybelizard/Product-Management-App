@@ -1,6 +1,10 @@
 <?php
 
-//TODO: image upload
+if (Validator::postTooLarge()) {
+    $_SESSION['errors'] = ['The upload is too large (maximum 2 MB).'];
+    header('Location: /me/products/create');
+    exit;
+}
 
 $data = [
     'name' => trim($_POST['name'] ?? ''),
@@ -8,10 +12,9 @@ $data = [
     'price' => trim($_POST['price'] ?? ''),
     'availabilityDate' => trim($_POST['availabilityDate'] ?? ''),
     'inStock' => isset($_POST['inStock']) ? 1 : 0,
-    'image' => ''
 ];
 
-$errors = Validator::validateProduct($data);
+$errors = Validator::validateProduct($data, $_FILES['image'] ?? null);
 
 if ($errors) {
     $_SESSION['errors'] = $errors;
@@ -20,7 +23,7 @@ if ($errors) {
     exit;
 }
 
-Products::addProduct($data, Auth::getUser()['id']);
+Products::addProduct($data, Auth::getUser()['id'], $_FILES['image'] ?? null);
 
 header('Location: /me/products');
 exit;

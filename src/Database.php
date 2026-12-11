@@ -26,4 +26,8 @@ class Database {
     public static function getInstance(): Database {
         return self::$instance ??= new Database();
     }
+
+    public function lastInsertId(): string {
+        return $this->connection->lastInsertId();
+    }
 }

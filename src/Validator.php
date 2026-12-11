@@ -1,7 +1,9 @@
 <?php
 
 class Validator {
-    const MAX_IMAGE_SIZE = 2 * 1024 * 1024;   // 2 MB
+    public static function postTooLarge(): bool {
+        return empty($_POST) && empty($_FILES) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
+    }
 
     public static function validateInt(int $i): bool {
         return filter_var($i, FILTER_VALIDATE_INT) !== false;
@@ -29,7 +31,7 @@ class Validator {
     }
 
     public static function validatePrice(string $price): bool {
-        return preg_match('/^\d{1,10}(\.\d{1,2})?$/', $price) === 1;
+        return preg_match('/^\d{1,8}(\.\d{1,2})?$/', $price) === 1;
     }
 
     public static function validateSignup(string $username, string $email, string $password): array {
@@ -46,7 +48,27 @@ class Validator {
         return $errors;
     }
 
-    public static function validateProduct(array $data): array {
+    public static function imageErrors(array $file): array {
+        if ($file['error'] === UPLOAD_ERR_NO_FILE) {
+            return [];
+        }
+
+        if ($file['error'] === UPLOAD_ERR_INI_SIZE || $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+            return ['The image is too large (maximum 2 MB).'];
+        }
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            return ['The image could not be uploaded.'];
+        }
+
+        if (ImageHandler::detectType($file['tmp_name']) === null) {
+            return ['The image must be a JPG, PNG or WebP file.'];
+        }
+
+        return [];
+    }
+
+    public static function validateProduct(array $data, ?array $image = null): array {
         $errors = [];
         if (!self::validateString($data['name'])) {
             $errors[] = 'Name must be between 1 and 255 characters.';
@@ -55,13 +77,15 @@ class Validator {
             $errors[] = 'Description can have at most 3000 characters.';
         }
         if (!self::validatePrice($data['price'])) {
-            $errors[] = 'Price must be a number between 0 and 9999999999.99 with at most 2 decimals.';
+            $errors[] = 'Price must be a number between 0 and 99999999.99 with at most 2 decimals.';
         }
         if ($data['availabilityDate'] !== '' && !self::validateDate($data['availabilityDate'])) {
             $errors[] = 'Availability date is not a valid date.';
         }
 
-        // TODO: image validation
+        if ($image !== null) {
+            $errors = array_merge($errors, self::imageErrors($image));
+        }
 
         return $errors;
     }

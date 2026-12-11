@@ -3,7 +3,7 @@
 $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
 
-$user = User::verifyUser($username, $password);
+$user = Users::verifyUser($username, $password);
 
 if ($user === null) {
     $_SESSION['errors'] = ['Invalid username or password.'];

@@ -25,8 +25,9 @@
                     <td><?= htmlspecialchars($product->getDescription() ?? '') ?></td>
                     <td><?= number_format((float) $product->getPrice(), 2) ?></td>
                     <td>
-                        <?php if ($product->getImage()): ?>
-                            <img src="/<?= htmlspecialchars($product->getImage()) ?>" alt="" width="60">
+                        <?php $imageUrl = ImageHandler::get($product->getId(), $product->getImage()); ?>
+                        <?php if ($imageUrl): ?>
+                            <img src="<?= htmlspecialchars($imageUrl) ?>" alt="<?= htmlspecialchars($product->getName()) ?>" width="60">
                         <?php endif; ?>
                     </td>
                     <td><?= htmlspecialchars($product->getAvailabilityDate() ?? '-') ?></td>

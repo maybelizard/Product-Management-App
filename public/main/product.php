@@ -7,11 +7,11 @@
 </head>
 <body>
     <?php $currentUserId = Auth::isLoggedIn() ? htmlspecialchars(Auth::getUser()['id']) : null; ?>
+    <?php $imageUrl = ImageHandler::get($product->getId(), $product->getImage()); ?>
     
     <h1><?= htmlspecialchars($product->getName()) ?></h1>
-    <?php if ($product->getImage()): ?>
-        <img src="/<?= htmlspecialchars($product->getImage()) ?>"
-        alt="<?= htmlspecialchars($product->getName()) ?>" width="400">
+    <?php if ($imageUrl): ?>
+        <img src="<?= htmlspecialchars($imageUrl) ?>" alt="<?= htmlspecialchars($product->getName()) ?>" width="400">
     <?php endif; ?>
     <p><?= htmlspecialchars($product->getDescription() ?? '') ?></p>
     <p><?= number_format((float) $product->getPrice(), 2) ?></p>
